@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مهامي · قائمة المهام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">📝 مهامي</h1>
+      <p class="app__subtitle">اكتب كل اللي محتاج تعمله، ولما تخلّصه علّم عليه صح ويختفي.</p>
+    </header>
+
+    <!-- شريط التقدم -->
+    <section class="progress" aria-label="نسبة الإنجاز">
+      <div class="progress__bar">
+        <div class="progress__fill" id="progressFill"></div>
+      </div>
+      <span class="progress__text" id="progressText">0 من 0</span>
+    </section>
+
+    <!-- إضافة مهمة جديدة -->
+    <form class="add" id="addForm" autocomplete="off">
+      <input
+        class="add__input"
+        id="taskInput"
+        type="text"
+        placeholder="اكتب مهمة جديدة واضغط Enter…"
+        maxlength="200"
+        aria-label="مهمة جديدة"
+      />
+      <button class="add__btn" type="submit" aria-label="إضافة">إضافة</button>
+    </form>
+
+    <!-- شريط الأدوات -->
+    <div class="toolbar">
+      <button class="toolbar__btn" id="focusToggle" type="button" aria-pressed="false">
+        🎯 وضع التركيز
+      </button>
+      <span class="toolbar__count" id="remainingCount">0 مهمة متبقية</span>
+    </div>
+
+    <!-- وضع التركيز: مهمة واحدة بس -->
+    <section class="focus" id="focusView" hidden>
+      <p class="focus__label">المهمة الحالية</p>
+      <p class="focus__text" id="focusText">—</p>
+      <button class="focus__done" id="focusDone" type="button">✓ خلّصتها</button>
+      <p class="focus__hint" id="focusHint"></p>
+    </section>
+
+    <!-- قائمة المهام -->
+    <ul class="list" id="taskList"></ul>
+
+    <!-- لما القائمة تبقى فاضية -->
+    <div class="empty" id="emptyState" hidden>
+      <span class="empty__emoji">🎉</span>
+      <p class="empty__title">خلّصت كل حاجة!</p>
+      <p class="empty__sub">مفيش مهام متبقية. أضف مهمة جديدة فوق.</p>
+    </div>
+
+    <!-- المهام المنجزة -->
+    <section class="done-section" id="doneSection" hidden>
+      <button class="done-section__head" id="doneToggle" type="button" aria-expanded="false">
+        <span>المهام المنجزة (<span id="doneCount">0</span>)</span>
+        <span class="done-section__chevron">▾</span>
+      </button>
+      <ul class="done-list" id="doneList" hidden></ul>
+      <button class="done-section__clear" id="clearDone" type="button" hidden>مسح المنجزة</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
